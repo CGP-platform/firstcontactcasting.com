@@ -23,10 +23,18 @@ h1{font:400 clamp(48px,11vw,96px)/1 Yellowtail,cursive;margin:0 0 -.05em;color:v
 h1 span{display:block;width:62%;height:3px;margin:.12em auto 0;background:var(--ink);border-radius:3px}
 .logo{width:100%;height:auto;aspect-ratio:1;display:block}
 @keyframes rise{from{opacity:0;transform:translateY(14px) rotate(-3deg)}}
+.ufo{position:relative;width:100%;container-type:inline-size}
+.lt{position:absolute;border-radius:50%;transform:translate(-50%,-50%);background:#fcf8ed;opacity:.8;transition:background .7s,box-shadow .7s}
+.tail{position:absolute;left:45.189%;top:37.294%;width:5.130%;height:8.240%;transform-origin:5.18% 24.84%;pointer-events:none}
+.tail.go{animation:wag .9s ease-in-out}
+@keyframes wag{15%{transform:rotate(-11deg)}35%{transform:rotate(9deg)}55%{transform:rotate(-7deg)}75%{transform:rotate(4deg)}}
 </style>
 <main>
   <h1>Coming in 2027<span></span></h1>
-  <img class="logo" src="img/logo.webp" width="2400" height="2400" alt="First Contact Casting Co, Cross Plains, Wisconsin, est 2026. A flying saucer beams up a leaping bass. Believe in the Bite.">
+  <div class="ufo" id="ufo">
+    <img class="logo" src="img/logo.webp" width="2400" height="2400" alt="First Contact Casting Co, Cross Plains, Wisconsin, est 2026. A flying saucer beams up a leaping bass. Believe in the Bite.">
+    <img class="tail" id="tail" src="img/tail.webp" alt="">
+  </div>
 
 <style>
 form{width:100%;max-width:560px;margin-top:8px}
@@ -45,7 +53,7 @@ input:focus-visible,button:focus-visible{outline:3px solid #e07a1f;outline-offse
     <label for="email">Want to know when we land? Get updates.</label>
     <div class="row">
       <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
-      <button id="go" type="submit">Beam me in</button>
+      <button id="go" type="submit">Beam Me Up</button>
     </div>
     <p id="msg" role="status" aria-live="polite"></p>
     <p class="fine">No spam. Just launch news and new lure drops.</p>
@@ -63,6 +71,8 @@ input:focus-visible,button:focus-visible{outline:3px solid #e07a1f;outline-offse
 
   f.addEventListener('submit', async e => {
     e.preventDefault();
+    const t = document.getElementById('tail');
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { t.classList.remove('go'); void t.offsetWidth; t.classList.add('go'); }
     const v = em.value.trim();
     if (!ok(v)) { msg.textContent = 'That email looks off. Try again?'; em.focus(); return; }
     go.disabled = true; msg.textContent = 'Transmitting...';
@@ -82,6 +92,26 @@ input:focus-visible,button:focus-visible{outline:3px solid #e07a1f;outline-offse
       a.textContent = 'Tap here to finish signing up';
       msg.append("Couldn't send from this preview. ", a, '.');
     } finally { go.disabled = false; }
+  });
+}
+{
+  // Saucer lights: centers and sizes as % of the logo image
+  const spots = [[31.46,11.24,2.63,1.12],[40.15,9.81,2.79,1.28],[49.92,9.33,2.87,1.28],[59.77,9.89,2.79,1.28],[68.38,11.36,2.63,1.2]];
+  const colors = ['#9fe7a8','#f5b971','#ef8f8f','#9ad9e6','#f1e39a','#d9a6dc','#fcf8ed','#fcf8ed'];
+  const ufo = document.getElementById('ufo');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  spots.forEach(([x,y,w,h]) => {
+    const s = document.createElement('span');
+    s.className = 'lt';
+    s.style.cssText = `left:${x}%;top:${y}%;width:${w+.5}%;height:${h+.45}%`;
+    ufo.append(s);
+    const blink = () => {
+      const c = colors[Math.floor(Math.random()*colors.length)];
+      s.style.background = c;
+      s.style.boxShadow = c === '#fcf8ed' ? 'none' : `0 0 .6cqw .1cqw ${c}99`;
+      if (!still) setTimeout(blink, 900 + Math.random()*2200);
+    };
+    blink();
   });
 }
 </script>
