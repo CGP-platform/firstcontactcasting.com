@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fcf8ed">
 <title>First Contact Casting</title>
 <meta name="claude:search" content="A one-page teaser for First Contact Casting Co, an alien and UFO themed fishing brand from Cross Plains, Wisconsin. Shows the green-on-cream saucer and leaping bass logo under a script 'Coming in 2027' headline, with a single email field to join the updates list. A coming-soon landing page or launch sign-up page.">
 <meta name="description" content="First Contact Casting Co. Alien-themed fishing gear from Cross Plains, Wisconsin. Coming in 2027.">
@@ -12,18 +13,20 @@
 <style>
 :root{color-scheme:light;--bg:#fcf8ed;--ink:#1c3a24;--ink2:#2c5535}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Oswald,"Arial Narrow",sans-serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column;align-items:center}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Oswald,"Arial Narrow",sans-serif;overflow:hidden}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-main{width:100%;max-width:880px;padding:clamp(20px,4vw,40px) 16px 48px;display:flex;flex-direction:column;align-items:center;text-align:center}
-h1{font:400 clamp(48px,11vw,96px)/1 Yellowtail,cursive;margin:0 0 -.05em;color:var(--ink);transform:rotate(-3deg);animation:rise .9s ease-out both}
-h1 span{display:block;width:62%;height:3px;margin:.12em auto 0;background:var(--ink);border-radius:3px}
-.logo{width:100%;height:auto;aspect-ratio:1;display:block}
+main{--h:clamp(34px,min(7svh,11vw),84px);--reserve:calc(var(--h)*1.45 + 178px);height:100vh;height:100svh;max-width:880px;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(4px,1.6svh,18px);text-align:center;padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+h1{font:400 var(--h)/1.05 Yellowtail,cursive;margin:0;color:var(--ink);transform:rotate(-3deg);animation:rise .9s ease-out both}
+h1 span{display:block;width:62%;height:3px;margin:.08em auto 0;background:var(--ink);border-radius:3px}
+.stage{flex:none}
+.logo{width:100%;height:100%;display:block}
 @keyframes rise{from{opacity:0;transform:translateY(14px) rotate(-3deg)}}
-.ufo{position:relative;width:100%;container-type:inline-size}
+.ufo{position:relative;width:min(100vw - 28px,852px,100svh - var(--reserve));aspect-ratio:1;container-type:inline-size}
 .lt{position:absolute;border-radius:50%;transform:translate(-50%,-50%);background:#fcf8ed;opacity:.8;transition:background .7s,box-shadow .7s}
 .tail{position:absolute;left:45.189%;top:37.294%;width:5.130%;height:8.240%;transform-origin:5.18% 24.84%;pointer-events:none}
 .tail.go{animation:wag .9s ease-in-out}
@@ -31,23 +34,27 @@ h1 span{display:block;width:62%;height:3px;margin:.12em auto 0;background:var(--
 </style>
 <main>
   <h1>Coming in 2027<span></span></h1>
-  <div class="ufo" id="ufo">
+  <div class="stage"><div class="ufo" id="ufo">
     <img class="logo" src="img/logo.webp" width="2400" height="2400" alt="First Contact Casting Co, Cross Plains, Wisconsin, est 2026. A flying saucer beams up a leaping bass. Believe in the Bite.">
     <img class="tail" id="tail" src="img/tail.webp" alt="">
-  </div>
+  </div></div>
 
 <style>
-form{width:100%;max-width:560px;margin-top:8px}
-label{display:block;font-weight:600;font-size:clamp(17px,2.4vw,20px);letter-spacing:.02em;margin-bottom:10px}
-.row{display:flex;gap:8px;flex-wrap:wrap}
-input{flex:1 1 240px;font:500 17px Oswald,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:10px;padding:12px 14px;min-height:50px}
+form{width:100%;max-width:560px;padding-top:4px}
+label{display:block;font-weight:600;font-size:clamp(15px,min(2.4svh,4.4vw),20px);line-height:1.25;letter-spacing:.02em;margin-bottom:8px}
+.row{display:flex;gap:8px}
+input{flex:1 1 auto;width:100%;font:500 17px Oswald,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:10px;padding:10px 12px;min-height:48px}
 input::placeholder{color:#6d8573}
-button{flex:0 0 auto;font:600 18px Oswald,sans-serif;letter-spacing:.04em;color:var(--bg);background:var(--ink);border:2px solid var(--ink);border-radius:10px;padding:10px 26px;min-height:50px;cursor:pointer}
+button{flex:0 0 auto;font:600 17px Oswald,sans-serif;letter-spacing:.03em;color:var(--bg);background:var(--ink);border:2px solid var(--ink);border-radius:10px;padding:8px clamp(14px,4vw,26px);min-height:48px;cursor:pointer;white-space:nowrap}
 button:hover{background:var(--ink2)}
 input:focus-visible,button:focus-visible{outline:3px solid #e07a1f;outline-offset:2px}
-#msg{min-height:1.6em;margin:12px 0 0;font-size:17px}
+#msg,.fine{margin:8px 0 0;min-height:1.4em;line-height:1.4}
+#msg{font-size:16px}
+#msg:empty{display:none}
+#msg:not(:empty)+.fine{display:none}
 #msg a{color:var(--ink);font-weight:600}
-.fine{font-size:13px;opacity:.75;margin-top:4px}
+.fine{font-size:13px;opacity:.75}
+@media (max-height:560px){main{--reserve:calc(var(--h)*1.45 + 110px)}label{display:none}.fine{display:none}}
 </style>
   <form id="f" novalidate>
     <label for="email">Want to know when we land? Get updates.</label>
