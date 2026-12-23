@@ -11,9 +11,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Yellowtail&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
 <style>
+html,body{height:100%}
 :root{color-scheme:light;--bg:#fcf8ed;--ink:#1c3a24;--ink2:#2c5535}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Oswald,"Arial Narrow",sans-serif;overflow:hidden}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -26,6 +26,19 @@ h1 span{display:block;width:62%;height:3px;margin:.08em auto 0;background:var(--
 .stage{flex:none}
 .logo{width:100%;height:100%;display:block}
 @keyframes rise{from{opacity:0;transform:translateY(14px) rotate(-3deg)}}
+.fish{position:absolute;left:38%;top:18%;width:17%;height:27%;border:0;padding:0;background:transparent;cursor:pointer;-webkit-appearance:none;appearance:none;outline:none;box-shadow:none;-webkit-tap-highlight-color:transparent}
+.fish:focus,.fish:focus-visible,.fish:active{outline:none;box-shadow:none;background:transparent}
+#peek{border:0;padding:0;background:transparent;max-width:min(92vw,520px);width:100%}
+#peek::backdrop{background:#0f1f14cc}
+.pk{background:var(--bg);color:var(--ink);border-radius:16px;padding:18px 18px 20px;text-align:center;position:relative}
+.pk img{width:100%;height:auto;display:block;border-radius:10px;max-height:62svh;object-fit:contain}
+.pk h2{font:400 clamp(34px,8vw,48px)/1 Yellowtail,cursive;margin:4px 44px 2px;transform:rotate(-2deg)}
+.pk p{margin:10px 0 0;font-size:16px}
+.pkx{position:absolute;z-index:2;top:4px;right:6px;width:56px;height:56px;border:0;background:none;padding:0;color:var(--ink);font:300 58px/1 Arial,sans-serif;cursor:pointer}
+.pkx:hover{color:var(--ink2)}
+.pkx:focus{outline:none}.pkx:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
+#peek[open] .pk{animation:beam .45s ease-out}
+@keyframes beam{from{opacity:0;transform:translateY(24px) scale(.94)}}
 .ufo{position:relative;width:min(100vw - 28px,852px,100svh - var(--reserve));aspect-ratio:1;container-type:inline-size}
 .lt{position:absolute;border-radius:50%;transform:translate(-50%,-50%);background:#fcf8ed;opacity:.8;transition:background .7s,box-shadow .7s}
 .tail{position:absolute;left:45.189%;top:37.294%;width:5.130%;height:8.240%;transform-origin:5.18% 24.84%;pointer-events:none}
@@ -37,6 +50,7 @@ h1 span{display:block;width:62%;height:3px;margin:.08em auto 0;background:var(--
   <div class="stage"><div class="ufo" id="ufo">
     <img class="logo" src="img/logo.webp" width="2400" height="2400" alt="First Contact Casting Co, Cross Plains, Wisconsin, est 2026. A flying saucer beams up a leaping bass. Believe in the Bite.">
     <img class="tail" id="tail" src="img/tail.webp" alt="">
+    <button class="fish" id="fish" type="button" aria-label="Secret: sneak peek"></button>
   </div></div>
 
 <style>
@@ -45,9 +59,9 @@ label{display:block;font-weight:600;font-size:clamp(15px,min(2.4svh,4.4vw),20px)
 .row{display:flex;gap:8px}
 input{flex:1 1 auto;width:100%;font:500 17px Oswald,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:10px;padding:10px 12px;min-height:48px}
 input::placeholder{color:#6d8573}
-button{flex:0 0 auto;font:600 17px Oswald,sans-serif;letter-spacing:.03em;color:var(--bg);background:var(--ink);border:2px solid var(--ink);border-radius:10px;padding:8px clamp(14px,4vw,26px);min-height:48px;cursor:pointer;white-space:nowrap}
-button:hover{background:var(--ink2)}
-input:focus-visible,button:focus-visible{outline:3px solid #e07a1f;outline-offset:2px}
+#go{flex:0 0 auto;font:600 17px Oswald,sans-serif;letter-spacing:.03em;color:var(--bg);background:var(--ink);border:2px solid var(--ink);border-radius:10px;padding:8px clamp(14px,4vw,26px);min-height:48px;cursor:pointer;white-space:nowrap}
+#go:hover{background:var(--ink2)}
+input:focus-visible,#go:focus-visible{outline:3px solid #e07a1f;outline-offset:2px}
 #msg,.fine{margin:8px 0 0;min-height:1.4em;line-height:1.4}
 #msg{font-size:16px}
 #msg:empty{display:none}
@@ -66,6 +80,15 @@ input:focus-visible,button:focus-visible{outline:3px solid #e07a1f;outline-offse
     <p class="fine">No spam. Just launch news and new lure drops.</p>
   </form>
 </main>
+
+<dialog id="peek" aria-labelledby="pk-h">
+  <div class="pk">
+    <button class="pkx" id="pkx" type="button" aria-label="Close">&times;</button>
+    <h2 id="pk-h">You found it</h2>
+    <img src="img/sneak-shirt.webp" width="760" height="867" alt="Cream tee with an old fashioned cocktail: orange peel, cherry, ice, a fishing lure in the glass, and the First Contact Casting badge on the glass">
+    <p><b>Sneak peek:</b> our first shirt, landing spring 2027.</p>
+  </div>
+</dialog>
 
 <script>
 {
@@ -120,6 +143,18 @@ input:focus-visible,button:focus-visible{outline:3px solid #e07a1f;outline-offse
     };
     blink();
   });
+}
+
+{
+  // Hidden feature: tap the bass to see the first shirt
+  const d = document.getElementById('peek'), t = document.getElementById('tail');
+  document.getElementById('fish').addEventListener('click', () => {
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { t.classList.remove('go'); void t.offsetWidth; t.classList.add('go'); }
+    d.showModal ? d.showModal() : d.setAttribute('open','');
+  });
+  document.getElementById('pkx').addEventListener('click', () => d.close());
+  d.addEventListener('close', () => document.getElementById('fish').blur());
+  d.addEventListener('click', e => { if (e.target === d) d.close(); });
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
